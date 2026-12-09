@@ -49,6 +49,8 @@ abstract class AbstractRedisAdapterFactory implements RedisAdapterFactoryInterfa
     // No direct transfer property — retained for safety in case downstream code injects this key.
     protected const string CREDENTIALS_KEY_IS_TLS = 'is_tls';
 
+    protected const string CREDENTIALS_KEY_PROTOCOL = 'protocol';
+
     public function __construct(
         protected RedisConfig $redisConfig,
         protected RedisToUtilEncodingServiceInterface $utilEncodingService,
@@ -145,6 +147,7 @@ abstract class AbstractRedisAdapterFactory implements RedisAdapterFactoryInterfa
             $connectionCredentials[static::CREDENTIALS_KEY_IS_TLS],
             $connectionCredentials[static::CREDENTIALS_KEY_SSL_CA_FILE_PATH],
             $connectionCredentials[static::CREDENTIALS_KEY_IS_PERSISTENT],
+            $connectionCredentials[static::CREDENTIALS_KEY_PROTOCOL],
         );
 
         return $connectionCredentials;

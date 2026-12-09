@@ -110,6 +110,24 @@ class PredisAdapterFactoryTest extends Unit
         $this->assertSame('alice', $predisClient->getConnection()->getParameters()->username);
     }
 
+    public function testGetFilteredConnectionCredentialsExcludesDeprecatedProtocolField(): void
+    {
+        // Arrange
+        $factory = $this->createFactory();
+        $configurationTransfer = $this->buildConfigurationTransfer(
+            (new RedisCredentialsTransfer())
+                ->setHost(static::HOST)
+                ->setPort(static::PORT),
+        );
+
+        // Act
+        $connectionCredentials = $factory->getFilteredConnectionCredentials($configurationTransfer);
+
+        // Assert
+        $this->assertArrayNotHasKey('protocol', $connectionCredentials);
+        $this->assertSame(static::HOST, $connectionCredentials['host']);
+    }
+
     /**
      * @dataProvider provideTlsConnectionParameters
      *
